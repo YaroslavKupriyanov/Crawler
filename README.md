@@ -265,6 +265,6 @@ If **Crawler** saves your agents tokens, money and round trips, you can support 
 
 <div align="center">
 
-### ⭐ If Crawler saved you tokens, drop a star & share
+### ⭐ If Crawler saved you money, drop a star & share
 
 </div>
