@@ -1,0 +1,77 @@
+# Crawler sources: the one list every build reads.
+# Paths are relative to this folder; every folder named here is also an include dir.
+# Blank lines and lines starting with # are skipped.
+
+config/crawler_constants.hpp
+
+models/sym_def.hpp
+models/file_entry.hpp
+models/query_scope.hpp
+models/target_group.hpp
+models/language_spec.hpp
+# Declarations without a keyword
+declarations/declaration_styles.hpp
+declarations/declaration_styles.cpp
+declarations/declaration_parts.cpp
+declarations/c_typed_style.cpp
+
+io/mapped_file.hpp
+io/mapped_file.cpp
+io/user_paths.hpp
+io/user_paths.cpp
+io/ffi_string.hpp
+
+# JSON and language specs
+json/json_value.hpp
+json/json_reader.hpp
+json/json_reader.cpp
+json/json_escapes.cpp
+json/json_tokens.cpp
+spec_reader/spec_reader.hpp
+spec_reader/spec_reader.cpp
+spec_reader/spec_fields.cpp
+languages/specs/compiled_specs.hpp
+languages/specs/script_specs.hpp
+languages/specs/text_specs.hpp
+languages/builtin_specs.hpp
+languages/language_registry.hpp
+languages/language_registry.cpp
+
+guard/path_guard.hpp
+guard/path_guard.cpp
+
+scanner/crawler_scanner.hpp
+scanner/neon_lanes.hpp
+scanner/crawler_scanner.cpp
+scanner/crawler_lexer.cpp
+# Where a definition ends
+scope/block_words.hpp
+scope/crawler_scope.cpp
+scope/end_keyword_scope.cpp
+
+crawler_pool/crawler_pool.hpp
+crawler_pool/crawler_pool.cpp
+
+fs_watcher/fs_watcher.hpp
+fs_watcher/fs_watcher.cpp
+
+indexer/crawler_indexer.hpp
+indexer/crawler_indexer.cpp
+indexer/crawler_requested_files.cpp
+indexer/crawler_entry_parser.cpp
+indexer/crawler_dependency_scorer.cpp
+
+planner/crawler_planner.hpp
+planner/crawler_planner.cpp
+planner/crawler_suggester.cpp
+planner/crawler_def_ranker.cpp
+
+render/crawler_renderer.hpp
+render/crawler_renderer.cpp
+render/crawler_sections.cpp
+
+core/crawler_core.hpp
+core/crawler_core.cpp
+core/crawler_request.hpp
+core/crawler_request.cpp
+core/crawler_ffi.cpp

@@ -1,0 +1,13 @@
+[
+  {"name": "Map a folder (indexer/)", "path": "indexer", "queries": []},
+  {"name": "Map a folder (mcp/)", "path": "mcp", "queries": []},
+  {"name": "One method and its callers", "path": ".", "queries": ["CrawlerIndexer.collect_requested"],
+   "grep": ["collect_requested"]},
+  {"name": "Three methods in one call", "path": ".",
+   "queries": ["JsonReader.read_unicode", "JsonWriter.append_string", "McpServer.answer_line"],
+   "grep": ["read_unicode", "append_string", "answer_line"]},
+  {"name": "Where secrets are refused", "path": ".", "queries": ["PathGuard.is_forbidden_name"],
+   "grep": ["is_forbidden_name"]},
+  {"name": "A line range", "path": ".", "queries": ["core/crawler_request.cpp:L13-38"],
+   "read": ["core/crawler_request.cpp"]}
+]

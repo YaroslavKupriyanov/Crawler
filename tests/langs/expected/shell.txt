@@ -1,0 +1,1 @@
+deploy.sh (21L): log[L4-6], build[L8-10], test_all[L12-14], main[L16-19]

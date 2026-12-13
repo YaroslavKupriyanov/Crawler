@@ -1,0 +1,1 @@
+table.cpp (18L): struct Row[L4-7], Catalog.rows[L9-14], Catalog.size[L16-18]

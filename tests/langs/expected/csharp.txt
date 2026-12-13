@@ -1,0 +1,1 @@
+Store.cs (31L): protocol IStore[L5-8], class Entry[L12-15], class MemoryStore[L17-28], Get[L19-22], CountAsync[L24-27], enum Mode[L30-30]

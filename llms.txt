@@ -1,0 +1,19 @@
+# Crawler
+
+> A native C++20 code reader for any AI agent, cloud or local, on macOS Apple Silicon. One `crawl(path, queries)`
+> call maps a folder, returns a symbol with all its call sites, or reads a line range, and ends with a line
+> saying how many characters it returned instead of the whole files.
+
+Run `crawler --mcp` as a stdio MCP server, or `crawler <path> [queries...]` on the command line. Batch every
+target of a step into one call: a folder map first, then `Class.method`, `file:L10-50`, and `file:*` only when
+the whole file is needed. It only reads, and it refuses secret paths such as `.ssh`, `.env` and private keys.
+
+## Docs
+
+- [README](https://gitlab.com/YKupriyanov/Crawler/-/raw/main/README.md): install, MCP, savings
+- [Crawler guide](https://gitlab.com/YKupriyanov/Crawler/-/raw/main/crawler_guide.md): every query form; it is also the MCP tool description
+
+## Optional
+
+- [Benchmark](https://gitlab.com/YKupriyanov/Crawler/-/raw/main/bench/bench.py): crawler against grep plus whole-file reads
+- [License](https://gitlab.com/YKupriyanov/Crawler/-/raw/main/LICENSE): GPLv3 with Section 7 terms

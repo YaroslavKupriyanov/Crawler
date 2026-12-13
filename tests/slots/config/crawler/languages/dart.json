@@ -1,0 +1,9 @@
+{
+  "name": "dart",
+  "extensions": [".dart"],
+  "scope": "braces",
+  "line_comment": "//",
+  "declarations": [["class ", "class"]],
+  "method_style": "bare_brace",
+  "arrow_assigns": true
+}

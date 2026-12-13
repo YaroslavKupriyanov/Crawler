@@ -1,0 +1,1 @@
+Cart.php (36L): protocol Priced[L5-8], protocol Discount[L10-16], discount[L12-15], class Cart[L18-31], price[L22-25], total[L27-30], helper[L33-36]

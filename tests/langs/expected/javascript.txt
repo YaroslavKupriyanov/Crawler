@@ -1,0 +1,1 @@
+app.js (50L): class Loader[L3-24], constructor[L4-6], load[L8-11], create[L13-15], size[L17-19], get[L21-23], parse[L26-32], ids[L34-36], handler[L38-40], add[L42-44], main[L46-50]

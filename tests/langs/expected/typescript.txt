@@ -1,0 +1,1 @@
+service.ts (38L): protocol Options[L3-5], type Result[L7-9], enum State[L11-14], class Service[L16-30], constructor[L19-21], handle[L23-25], log[L27-29], create[L32-34], retry[L36-38]

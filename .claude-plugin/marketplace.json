@@ -1,0 +1,14 @@
+{
+  "name": "crawler",
+  "description": "Crawler: a code reader for any AI agent, cloud or local",
+  "owner": {
+    "name": "Yaroslav Kupriyanov"
+  },
+  "plugins": [
+    {
+      "name": "crawler",
+      "source": "./plugin",
+      "description": "One crawl call maps a folder, returns a symbol with its call sites, or reads a line range"
+    }
+  ]
+}

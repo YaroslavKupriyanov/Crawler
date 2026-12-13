@@ -1,0 +1,9 @@
+[
+  {"name": "Map a folder (core/stealth/encrypted_dns/)", "path": "core/stealth/encrypted_dns", "queries": []},
+  {"name": "One method and its callers", "path": ".", "queries": ["DohResolverWorker.resolve_ipv4"],
+   "grep": ["resolve_ipv4"]},
+  {"name": "Three methods in one call", "path": ".",
+   "queries": ["TlsShredderWorker.find_sni_extension", "DohCacheWorker.is_safe_hostname",
+               "ProxyManager.handle_client_connection"],
+   "grep": ["find_sni_extension", "is_safe_hostname", "handle_client_connection"]}
+]

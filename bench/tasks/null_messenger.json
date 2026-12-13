@@ -1,0 +1,11 @@
+[
+  {"name": "Map a folder (core/src/managers/)", "path": "core/src/managers", "queries": []},
+  {"name": "One method and its callers", "path": ".", "queries": ["SKademliaSwarmWorker.validateBep42NodeId"],
+   "grep": ["validateBep42NodeId"]},
+  {"name": "Three methods in one call", "path": ".",
+   "queries": ["Ed25519Bep44Worker.deriveMinuteSeed", "BencodeReaderWorker.findDictValue",
+               "ReachabilityGateWorker.recordSend"],
+   "grep": ["deriveMinuteSeed", "findDictValue", "recordSend"]},
+  {"name": "Key format check", "path": ".", "queries": ["BrainKeyFormatWorker.validateFormattedKey27"],
+   "grep": ["validateFormattedKey27"]}
+]

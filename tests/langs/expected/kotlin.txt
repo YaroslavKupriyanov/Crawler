@@ -1,0 +1,1 @@
+Shapes.kt (32L): protocol Shape[L5-7], class Circle[L9-13], area[L10-12], class Registry[L15-21], add[L18-20], enum Color[L23-23], load[L25-28], Circle.scaled[L30-32]

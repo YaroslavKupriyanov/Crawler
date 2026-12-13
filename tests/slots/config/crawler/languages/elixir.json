@@ -1,0 +1,9 @@
+{
+  "name": "elixir",
+  "extensions": [".ex"],
+  "scope": "end_keyword",
+  "line_comment": "#",
+  "line_openers": ["defmodule", "def"],
+  "block_openers": ["do", "fn"],
+  "declarations": [["defmodule ", "module"], ["def ", "def"]]
+}

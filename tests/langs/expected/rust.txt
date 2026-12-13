@@ -1,0 +1,1 @@
+lib.rs (51L): struct Point[L4-7], protocol Shape[L9-11], ext Point[L13-17], new[L14-16], ext Point[L19-23], fmt[L20-22], ext Wrapper[L25-29], get[L26-28], enum Kind[L31-34], mod tests[L40-45], works[L42-44], ext Runner[L47-51], run[L48-50]
