@@ -260,3 +260,11 @@ If **Crawler** saves your agents tokens, money and round trips, you can support 
   UQCjtgngRJ2seJFGaQGfhyx94lBrGn0j5ZJ2oi6-56xd544J
   ```
 - **Card / Apple Pay (`Tribute`):** [Support via Card or Apple Pay](https://web.tribute.tg/d/VnP)
+
+---
+
+<div align="center">
+
+### ⭐ If Crawler saved you tokens, drop a star & share
+
+</div>
