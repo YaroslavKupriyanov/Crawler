@@ -1,0 +1,19 @@
+{
+  "name": "crawler",
+  "version": "0.1.0",
+  "description": "Code Recon for AI Agents",
+  "author": {
+    "name": "Yaroslav Kupriyanov"
+  },
+  "homepage": "https://gitlab.com/YKupriyanov/Crawler",
+  "repository": "https://github.com/YaroslavKupriyanov/Crawler",
+  "license": "GPL-3.0-only",
+  "keywords": ["mcp", "code-map", "symbols", "tokens", "macos"],
+  "logo": "assets/icon_crawler.png",
+  "mcpServers": {
+    "crawler": {
+      "command": "crawler",
+      "args": ["--mcp"]
+    }
+  }
+}
