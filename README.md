@@ -83,6 +83,10 @@ Or as a Claude Code plugin, with `crawler` on your PATH:
 /plugin install crawler@crawler
 ```
 
+Also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.YaroslavKupriyanov/crawler)
+(`io.github.YaroslavKupriyanov/crawler`), on [Glama](https://glama.ai/mcp/servers/YaroslavKupriyanov/Crawler) and in the
+[Grok Build Directory](https://grok-build.directory/plugins/crawler).
+
 The tool's description is [crawler_guide.md](crawler_guide.md), so the agent learns every query shape and
 what it costs from the tool itself. To make it the default way to read code, add one line to your agent's
 instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`):
