@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YaroslavKupriyanov/crawler",
+  "title": "Crawler",
+  "description": "Code Recon for AI Agents",
+  "websiteUrl": "https://gitlab.com/YKupriyanov/Crawler",
+  "repository": {
+    "url": "https://gitlab.com/YKupriyanov/Crawler",
+    "source": "gitlab"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://gitlab.com/YKupriyanov/Crawler/-/releases/v0.1.0/downloads/crawler.mcpb",
+      "fileSha256": "481ecd0012d944bf8ac38721baf9a7e282601c8124f9837a482a248f0d7546eb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
