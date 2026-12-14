@@ -17,7 +17,7 @@
 
 ## Why
 
-A code reader for any AI agent, cloud or local. One call answers what usually takes a grep plus opening every
+Code recon for any AI agent, cloud or local. One call answers what usually takes a grep plus opening every
 matching file: a folder map of classes and functions with line numbers, one method with every place it is
 called, or an exact line range.
 

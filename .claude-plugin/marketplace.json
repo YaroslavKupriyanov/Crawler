@@ -1,6 +1,6 @@
 {
   "name": "crawler",
-  "description": "Crawler: a code reader for any AI agent, cloud or local",
+  "description": "Crawler: code recon for any AI agent, cloud or local",
   "owner": {
     "name": "Yaroslav Kupriyanov"
   },
