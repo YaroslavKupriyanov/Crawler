@@ -1,0 +1,11 @@
+{
+  "name": "crawler",
+  "version": "0.1.0",
+  "description": "Code Recon for AI Agents",
+  "mcpServers": {
+    "crawler": {
+      "command": "crawler",
+      "args": ["--mcp"]
+    }
+  }
+}
