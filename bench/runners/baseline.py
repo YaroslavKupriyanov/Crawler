@@ -39,7 +39,7 @@ def _find_files(root, task):
         command = ["/usr/bin/grep", "-rlIF", *[f"--exclude-dir={name}" for name in SKIPPED_DIRS], pattern, folder]
         output += subprocess.run(command, capture_output=True, text=True, check=False).stdout
 
-    return output, sorted(set(output.split()))
+    return output, sorted(set(output.splitlines()))
 
 
 def _list_sources(folder):

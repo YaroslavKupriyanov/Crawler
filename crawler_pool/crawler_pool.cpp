@@ -1,6 +1,8 @@
 #include "crawler_pool.hpp"
 
 #include <algorithm>
+#include <system_error>
+#include <utility>
 
 CrawlerPool::CrawlerPool() {
     unsigned int hw_threads = std::thread::hardware_concurrency();
@@ -8,7 +10,12 @@ CrawlerPool::CrawlerPool() {
     workers_.reserve(count);
 
     for (size_t idx = 0; idx < count; ++idx) {
-        workers_.emplace_back(&CrawlerPool::worker_loop, this);
+        try {
+            workers_.emplace_back(&CrawlerPool::worker_loop, this);
+        } catch (const std::system_error&) {
+            // The host is at its thread limit: go on with the workers that did start (none means serial).
+            break;
+        }
     }
 }
 
@@ -62,6 +69,11 @@ void CrawlerPool::parallel_for(size_t total_items, const std::function<void(size
         return active_workers_ == 0 && next_index_.load(std::memory_order_relaxed) >= total_items_;
     });
     current_task_ = nullptr;
+    std::exception_ptr error = std::exchange(first_error_, nullptr);
+
+    if (error) {
+        std::rethrow_exception(error);
+    }
 }
 
 void CrawlerPool::run_batch_items(size_t total_items, const std::function<void(size_t)>* task) {
@@ -72,8 +84,24 @@ void CrawlerPool::run_batch_items(size_t total_items, const std::function<void(s
             return;
         }
 
-        (*task)(item_idx);
+        try {
+            (*task)(item_idx);
+        } catch (...) {
+            keep_first_error(total_items);
+        }
     }
+}
+
+// An exception must not leave a worker thread (that ends the process): the first one is kept for the caller,
+// and the items nobody has taken yet are skipped.
+void CrawlerPool::keep_first_error(size_t total_items) {
+    std::lock_guard<std::mutex> lock(mutex_);
+
+    if (!first_error_) {
+        first_error_ = std::current_exception();
+    }
+
+    next_index_.store(total_items, std::memory_order_relaxed);
 }
 
 void CrawlerPool::worker_loop() {

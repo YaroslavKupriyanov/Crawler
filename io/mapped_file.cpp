@@ -31,7 +31,9 @@ MappedFile::MappedFile(const std::string& file_path) {
         return;
     }
 
-    posix_madvise(raw_ptr, file_size_, POSIX_MADV_SEQUENTIAL | POSIX_MADV_WILLNEED);
+    // posix_madvise takes one advice per call: OR-ing the two leaves only WILLNEED.
+    posix_madvise(raw_ptr, file_size_, POSIX_MADV_SEQUENTIAL);
+    posix_madvise(raw_ptr, file_size_, POSIX_MADV_WILLNEED);
     mapped_data_ = static_cast<const char*>(raw_ptr);
 }
 

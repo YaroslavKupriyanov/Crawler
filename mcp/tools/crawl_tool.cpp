@@ -27,7 +27,8 @@ JsonValue CrawlTool::definition() {
     });
 }
 
-// A refused secret is the tool's answer, not a protocol fault, so it comes back as a result marked as an error.
+// A refused secret or a failed crawl is the tool's answer, not a protocol fault, so it comes back as a result
+// marked as an error.
 McpOutcome CrawlTool::call(const JsonValue* params) {
     const JsonValue* name = JsonMake::field(params, "name");
     const JsonValue* arguments = JsonMake::field(params, "arguments");
@@ -45,11 +46,12 @@ McpOutcome CrawlTool::call(const JsonValue* params) {
     }
 
     std::string reply = CrawlerRequest::run(path->text.c_str(), joined_queries.c_str());
+    bool is_error = reply.starts_with(BLOCKED_PREFIX) || reply.starts_with(CrawlerRequest::FAILED_PREFIX);
     JsonValue text_block = JsonMake::object({{"type", JsonMake::string("text")}, {"text", JsonMake::string(reply)}});
     McpOutcome outcome;
     outcome.result = JsonMake::object({
         {"content", JsonMake::array({std::move(text_block)})},
-        {"isError", JsonMake::boolean(reply.starts_with(BLOCKED_PREFIX))},
+        {"isError", JsonMake::boolean(is_error)},
     });
 
     return outcome;

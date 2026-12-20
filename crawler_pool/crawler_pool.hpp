@@ -4,6 +4,7 @@
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
+#include <exception>
 #include <functional>
 #include <mutex>
 #include <thread>
@@ -24,6 +25,7 @@ public:
 private:
     void worker_loop();
     void run_batch_items(size_t total_items, const std::function<void(size_t)>* task);
+    void keep_first_error(size_t total_items);
 
     std::mutex dispatch_mutex_;
     std::mutex mutex_;
@@ -36,4 +38,5 @@ private:
     size_t active_workers_ = 0;
     uint64_t generation_ = 0;
     bool stop_ = false;
+    std::exception_ptr first_error_;
 };

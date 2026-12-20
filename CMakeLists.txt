@@ -91,6 +91,8 @@ add_executable(crawler_tests
     tests/unit/json_tests.cpp
     tests/unit/guard_tests.cpp
     tests/unit/registry_tests.cpp
+    tests/unit/pool_tests.cpp
+    tests/unit/refs_tests.cpp
     tests/slots/slot_tests.cpp
     tests/langs/langs_tests.cpp
     tests/security/security_tests.cpp

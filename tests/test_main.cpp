@@ -14,6 +14,8 @@ int main() {
     JsonTests::run(report);
     GuardTests::run(report);
     RegistryTests::run(report);
+    PoolTests::run(report);
+    RefsTests::run(report, scratch);
     SlotTests::run(report);
     LangsTests::run(report);
     SecurityTests::run(report, scratch);

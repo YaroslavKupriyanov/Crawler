@@ -4,13 +4,23 @@
 #include "user_paths.hpp"
 
 #include <algorithm>
+#include <exception>
 #include <sstream>
 
 namespace {
 constexpr const char* WHITESPACE = " \t\r\n\f\v";
 }
 
+// A crawl that throws (out of memory, say) answers with an error reply instead of ending the host process.
 std::string CrawlerRequest::run(const char* root_cstr, const char* queries_cstr) {
+    try {
+        return run_groups(root_cstr, queries_cstr);
+    } catch (const std::exception& error) {
+        return std::string(FAILED_PREFIX) + error.what();
+    }
+}
+
+std::string CrawlerRequest::run_groups(const char* root_cstr, const char* queries_cstr) {
     bool has_root = root_cstr != nullptr && *root_cstr != '\0';
     std::string raw_root = has_root ? root_cstr : ".";
     std::vector<std::string> queries = split_queries(queries_cstr);
